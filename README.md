@@ -5,9 +5,9 @@
 **서비스:** 학습 기록을 등록, 조회, 수정, 삭제하는 React SPA
 
 - 소스 저장소: https://github.com/kksdooly9-cell/first2-webpage
-- 배포 예정 URL: https://kksdooly9-cell.github.io/first2-webpage/
+- 실제 배포 URL: https://kksdooly9-cell.github.io/first2-webpage/
 - 로컬 실행 주소: http://localhost:5173/
-- **완료 상태:** 소스 구현 완료. Supabase 실프로젝트 생성·연결 및 GitHub Pages 배포는 사용자 설정 후 검증해야 합니다. 모의 API 테스트는 실제 원격 DB 검증과 구분합니다.
+- **완료 상태 (2026-12-20):** 소스 구현, Supabase 실제 프로젝트 연결, 로컬 CRUD 및 GitHub Pages 공개 배포·CRUD 수동 검증 완료(사용자 실행 결과 및 화면 확인). 모의 테스트와 실제 원격 DB 테스트를 구분하며 추가 검증 항목은 아래 체크리스트에 표시합니다.
 
 ## 1. 미션 소개
 
@@ -24,8 +24,8 @@ cd C:\Users\kang
 git clone https://github.com/kksdooly9-cell/first2-webpage.git first2
 cd first2
 node -v
-npm -v
-npm ci
+npm.cmd -v
+npm.cmd ci
 ```
 
 Node.js 22 LTS 권장 (최소 20.19 이상). 설치: https://nodejs.org/  
@@ -34,7 +34,7 @@ Node.js 22 LTS 권장 (최소 20.19 이상). 설치: https://nodejs.org/
 ### B. Supabase 설정 전 화면 확인
 
 ```powershell
-npm run dev
+npm.cmd run dev
 ```
 
 브라우저에서 http://localhost:5173/ 을 엽니다. 홈과 사용 안내는 볼 수 있으며, 연결이 안 된 경우 기록 화면은 연결 안내를 표시합니다. 실제 입력·조회 기능은 다음 설정 후 사용합니다. 서버 종료: Ctrl+C.
@@ -49,7 +49,7 @@ npm run dev
 
 ```powershell
 cd C:\Users\kang\first2
-Copy-Item .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 notepad .env
 ```
 
@@ -58,7 +58,7 @@ VITE_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=YOUR-PUBLISHABLE-KEY
 ```
 
-6. 기존 개발 서버를 Ctrl+C로 종료한 뒤 `npm run dev`로 다시 실행합니다. 로그인 화면에서 게스트로 시작하기를 누르고 새 기록 등록 → 상세 → 수정 → 목록 → 삭제를 확인합니다.
+6. 기존 개발 서버를 Ctrl+C로 종료한 뒤 `npm.cmd run dev`로 다시 실행합니다. 로그인 화면에서 게스트로 시작하기를 누르고 새 기록 등록 → 상세 → 수정 → 목록 → 삭제를 확인합니다.
 7. Table Editor에 해당 기록이 생기고 수정·삭제되는지 확인합니다. 별도 브라우저 프로필에서 새 게스트로 로그인하여 다른 사용자의 데이터가 조회되지 않는지도 점검합니다.
 8. 이메일 가입 확인을 사용한다면 Authentication > URL Configuration에 배포 후 사이트 URL을 등록하고, 개발 주소 `http://localhost:5173/`도 필요한 경우 Redirect URLs에 추가하세요.
 
@@ -71,7 +71,7 @@ VITE_SUPABASE_PUBLISHABLE_KEY=YOUR-PUBLISHABLE-KEY
    - VITE_SUPABASE_PUBLISHABLE_KEY
 2. **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions**를 선택합니다.
 3. Actions 탭 → **Build and deploy GitHub Pages** → **Run workflow**에서 main을 선택하고 실행합니다. 초기 자동 실행은 설정 전에는 실패할 수 있습니다. 설정 뒤 실행 결과가 초록색인지 확인합니다.
-4. 배포 URL: https://kksdooly9-cell.github.io/first2-webpage/ (실제 배포 전에는 접속되지 않을 수 있음).
+4. 배포 URL: https://kksdooly9-cell.github.io/first2-webpage/ (2026-12-20 배포 및 사용자 접속 확인).
 5. 배포 환경에서 신규 등록·조회·수정·삭제 및 페이지 새로고침을 모두 검사합니다.
 
 HashRouter를 사용하므로 목록은 `/#/items`, 상세는 `/#/items/실제UUID` 형태입니다. 서버의 별도 SPA 리라이트 설정 없이 GitHub Pages에서 직접 접근하고 새로고침할 수 있습니다. Vite의 base는 './'로 지정했습니다.
@@ -81,9 +81,9 @@ HashRouter를 사용하므로 목록은 `/#/items`, 상세는 `/#/items/실제UU
 ### E. 빌드/테스트 명령
 
 ```powershell
-npm test
-npm run build
-npm run preview
+npm.cmd test
+npm.cmd run build
+npm.cmd run preview
 git status
 ```
 
@@ -180,11 +180,11 @@ first2/
 
 1. Context API: 로그인 상태(AuthContext), 성공 알림(NoticeContext).
 2. 메모이제이션: useMemo로 목록 필터 결과 계산, useCallback으로 상세 조회 함수를 ID에 따라 안정화.
-3. 인증: Supabase Auth의 이메일 방식/게스트 로그인 및 RequireAuth 보호 라우트 구현. RLS를 통해 로그인한 사용자 본인 기록만 사용 가능. 실제 인증 및 RLS는 Supabase 설정 후 점검 필요.
+3. 인증: Supabase Auth의 이메일 방식/게스트 로그인 및 RequireAuth 보호 라우트 구현. RLS를 통해 로그인한 사용자 본인 기록만 사용 가능. 실제 게스트 인증 및 본인 기록 CRUD 검증 완료. 이메일 가입·로그인 및 다른 사용자 기록 접근 차단 실증은 추가 검증 필요.
 
 ## 6. 개발 환경
 
-React 18.3.1, Vite 7, React Router 6, Supabase JS 2, Node.js 20.19+/22 권장, JavaScript, CSS. Windows PowerShell 및 VS Code 사용 가능.
+React 18.3.1, Vite 7, React Router 6, Supabase JS 2, Node.js 20.19+/22 권장, JavaScript, CSS. 실제 사용자 환경: Windows PowerShell, VS Code, Node.js v22.24.0, npm 10.9.9, Vite v7.3.1.
 
 ## 7. 제약 사항 및 보안
 
@@ -204,8 +204,19 @@ React 18.3.1, Vite 7, React Router 6, Supabase JS 2, Node.js 20.19+/22 권장, J
 - [x] Supabase 연결 코드 및 SQL 작성
 - [x] 유효성 자동 테스트 및 프로덕션 빌드 (logs/test-results.md)
 - [x] 모의 API 브라우저 CRUD/라우팅/폼/오류/인증 테스트 (실제 Supabase 검증 아님)
-- [ ] 실제 Supabase 프로젝트 연결
-- [ ] 실제 DB 등록/상세/수정/삭제 및 RLS 사용자 분리 검증
-- [ ] GitHub Pages 배포 및 배포 URL 접속·CRUD 최종 검증
+- [x] 실제 Supabase 프로젝트 연결 (first2-study-log, study_items 생성 및 RLS 정책 적용)
+- [x] 실제 DB 등록/조회/수정/삭제 (사용자 PC에서 게스트 계정으로 수동 검증)
+- [x] GitHub Pages 배포 및 공개 URL 접속·CRUD (사용자 수동 검증, 2026-12-20)
+- [ ] 별도 계정 간 RLS 접근 차단 실증, 이메일 가입/로그인, 공개 운영용 CAPTCHA, 배포 환경의 새로고침 및 실패 상황 추가 검증
 
-테스트 증빙: [logs/test-results.md](logs/test-results.md). 실제 DB 또는 배포가 확인되기 전에는 평가 기준의 원격 CRUD 및 배포 항목을 완료로 표시하지 않습니다.
+### 최종 실행 결과 (2026-12-19~20, 한국 시간)
+
+| 항목 | 결과 |
+|---|---|
+| Windows 로컬 실행 | Vite 7.3.1 정상 기동, 홈 표시 |
+| 원격 DB 준비 | SQL Editor 성공, Table Editor에서 study_items 확인 |
+| 실제 인증 및 CRUD | 게스트 로그인, 등록/목록 조회/수정/삭제 정상 (사용자 실행 확인) |
+| GitHub Pages | Actions 실행 #2 성공(1분 1초), 공개 홈 화면 확인 |
+| 공개 사이트 CRUD | 게스트 로그인 및 등록/수정/삭제 성공(사용자 보고); 완료 기록 1건 표시 화면 확인 |
+
+테스트 기록과 검증 범위: [logs/test-results.md](logs/test-results.md). 기존 자동·모의 API 테스트와 실제 서비스 수동 확인을 구분하고, 확인되지 않은 항목은 완료로 표시하지 않습니다.
