@@ -3,7 +3,7 @@
 - 수행일: 2026-12-19
 - 환경: Linux 검증 환경, Node.js 24, React 18, Vite 7, Chromium Headless, Python Playwright
 - 브라우저 테스트는 Supabase API 요청을 가로채는 모의 원격 응답을 사용했습니다. 실제 원격 프로젝트·Auth·RLS·배포 성공을 검증한 결과가 아닙니다.
-- 실제 프로젝트 미생성 상태이므로 배포 주소와 실DB 검증은 보류입니다.
+- 아래 자동·모의 테스트는 초기 개발 기록입니다. 2026-12-19~20 실제 사용자 환경 검증은 별도 섹션에 기록합니다.
 
 ## 자동 테스트
 
@@ -64,11 +64,36 @@ py tests/browser_test.py
 
 테스트 전용 주소는 테스트 코드가 모든 요청을 모의 처리하며 실제 DB에 연결하지 않습니다. 종료 후 테스트용 PowerShell을 닫고 실제 .env 설정으로 개발 서버를 다시 시작합니다.
 
-## 실제 원격 서비스의 제출 전 필수 확인 (미수행)
+## 실제 원격 서비스 수동 검증 (2026-12-19~20, 한국 시간)
 
-- Supabase 실제 프로젝트 생성, schema.sql 실행, 익명/이메일 인증 설정
-- 로컬에서 실제 CRUD 및 데이터 영속성 확인, 별도 사용자 RLS 접근 검증
-- GitHub Pages의 환경변수·배포 설정, Actions 성공 확인
-- 외부 URL에서 전체 CRUD, 새로고침, 에러 상태 확인
+환경: Windows PC, PowerShell, VS Code, Vite v7.3.1, Chrome, Supabase 프로젝트 first2-study-log, GitHub Pages.
 
-실제 환경 검증 결과로 이 문서를 갱신한 후 제출합니다.
+아래 결과는 사용자가 직접 실행한 결과와 대화에서 제공한 화면 및 보고를 근거로 기록했습니다. 원본 화면에는 개인 정보나 설정 값이 포함될 수 있으므로 새 증빙 이미지는 공개 저장소에 업로드하지 않았습니다.
+
+| 항목 | 결과 및 근거 |
+|---|---|
+| 로컬 실행 | PASS — Vite ready, http://localhost:5173/ 홈 화면 표시 |
+| 원격 DB 생성 | PASS — SQL Editor "Success. No rows returned", Table Editor study_items 확인 |
+| 인증 설정 | PASS — 익명 로그인 활성화, 게스트 로그인 및 목록 화면 표시 확인 |
+| Create | PASS — 로컬에서 학습 기록 등록 후 전체 기록 1건 표시 |
+| Read | PASS — 로컬 등록 기록 목록 및 상세 이동에 따른 수정 과정 확인 |
+| Update | PASS — 상태를 계획에서 완료로 변경, 완료 1건 표시 |
+| Delete | PASS — 기록 삭제 성공(사용자 보고) |
+| GitHub Pages 설정 및 자동 배포 | PASS — 두 repository secret 등록 이름 확인, Source GitHub Actions 저장 및 실행 #2 녹색 성공(1분 1초) |
+| 공개 URL 접속 | PASS — https://kksdooly9-cell.github.io/first2-webpage/ 홈 화면 표시 |
+| 공개 URL CRUD | PASS — 사용자 등록·수정·삭제 성공 보고. 완료 기록 1개가 목록에 표시된 캡처 확인 |
+
+### 문제 해결 기록
+
+- Windows 폴더 쓰기 권한 거부: first2 폴더 권한 문제를 해결한 후 git clone 성공.
+- Node/npm 명령 미인식: Node.js 설치·터미널 재실행 후 버전 확인.
+- 초기 Actions 배포 실패: Supabase 공개용 설정 값 및 GitHub Pages Source 설정 후 재실행 성공.
+- .env의 URL 예시 값 수정 및 Vite 재실행 후 게스트 로그인·실제 저장 확인.
+
+### 추가 검증 및 운영 보완 사항
+
+- 별도 브라우저 프로필/계정의 다른 사용자 기록 접근 차단 실증(RLS 정책은 적용 완료).
+- 이메일 가입 및 확인 링크, 공개 URL의 새로고침·네트워크 실패 상황 별도 검증.
+- 공개 운영 전 익명 계정 생성 남용 방지(CAPTCHA 등) 및 사용량 모니터링.
+
+위 미확인 사항은 PASS로 집계하지 않습니다. 기존 자동·모의 API 테스트 결과와 실제 사용자 환경 테스트를 구분합니다.
