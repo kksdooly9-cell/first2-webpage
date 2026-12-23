@@ -115,3 +115,20 @@ py tests/browser_test.py
 | production build | PASS — npm run build: Vite 7.3.1, 88 modules transformed, build 완료 |
 
 실제 배포 브라우저 검증과 소스의 자동 테스트·설정 없는 로컬 production build는 별개다. 배포 사이트 데이터 유지·삭제 결과는 화면에서 확인했고 DB 관리 콘솔의 직접 조회는 실시하지 않았다. 기존 앱 코드와 .env, 인증/RLS 설정은 변경하지 않는다. 다른 계정의 접근 차단, 이메일 가입 및 실제 네트워크 실패는 미검증으로 남긴다.
+
+## 공개 배포 환경 추가 재검증 (2026-12-23, 15:08~15:11 KST) — 평가 항목 #5 및 #4
+
+- 공개 URL: https://kksdooly9-cell.github.io/first2-webpage/
+- 실제 UI, 기존 인증 세션, 테스트 기록 한 건만 생성/삭제. 모의 API 아님.
+- 배포 버전 2389ccb, [Actions 성공 기록](https://github.com/kksdooly9-cell/first2-webpage/actions/runs/50732730103).
+- [실제 실행 로그·캡처 12장](deployed-crud-2026-12-23.md), [실제 URL·시각·SHA-256](first2-crud-2026-12-23-capture-metadata.json).
+
+| 항목 | 관찰 결과 |
+|---|---|
+| #4 필수값 오류 및 초점 | PASS — 빈 폼에서 title, 제목 입력 후 재제출 시 content 포커스, 각 오류 문구 확인 |
+| Create | PASS — 저장 중 비활성화 후 새 UUID 상세, 진행 중 상태 표시 |
+| Read | PASS — 목록 1건, 카드에서 동일 UUID 상세 조회 |
+| Update | PASS — 수정 폼 기존값, 제목·내용·완료 상태 변경 및 상세 새로고침 유지 |
+| Delete | PASS — 확인 패널 → 성공 알림 → 목록 0건, 새로고침 후에도 0건 |
+
+이번 검증은 기존 기능 변경 없이 공개 사이트의 실제 동작과 증빙을 보완한 것이다. 12월 21일의 자동 테스트/빌드 결과와 구분하며, 이번 날짜에 자동 테스트를 재실행했다고 표시하지 않는다. 별도 DB 콘솔 조회와 신규 인증, 적대적 RLS/네트워크 테스트는 수행하지 않았다.

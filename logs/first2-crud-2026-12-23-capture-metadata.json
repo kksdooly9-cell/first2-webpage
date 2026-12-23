@@ -1,0 +1,106 @@
+{
+  "verification_date": "2026-12-23",
+  "timezone": "Asia/Seoul",
+  "deployment_url": "https://kksdooly9-cell.github.io/first2-webpage/",
+  "deployed_main_sha": "2389ccb39249c3d2e514f0d57d44b0495993e232",
+  "test_record_id": "d7c75c9b-de81-40ac-aaa4-5adc88f0283a",
+  "note": "Original browser-content JPEG screenshots; each UTC timestamp and URL was obtained at capture. Not a network-request log.",
+  "captures": [
+    {
+      "name": "00-before",
+      "url": "https://kksdooly9-cell.github.io/first2-webpage/#/items",
+      "time": "2026-12-23T06:08:38.170Z",
+      "file": "logs/first2-crud-2026-12-23-00-before.jpg",
+      "sha256": "dbcbaf4cd2380b52aced3d38e437358140fc8fd25ede19bec1f048700a2613bf",
+      "bytes": 48809
+    },
+    {
+      "name": "01-validation-title",
+      "url": "https://kksdooly9-cell.github.io/first2-webpage/#/items/new",
+      "time": "2026-12-23T06:09:00.711Z",
+      "file": "logs/first2-crud-2026-12-23-01-validation-title.jpg",
+      "sha256": "9e8a767a1bb706bdfebeecc69d4c3291d83c81ffc7d089f6ab310cefb4a8aa55",
+      "bytes": 53575
+    },
+    {
+      "name": "02-validation-content",
+      "url": "https://kksdooly9-cell.github.io/first2-webpage/#/items/new",
+      "time": "2026-12-23T06:09:12.587Z",
+      "file": "logs/first2-crud-2026-12-23-02-validation-content.jpg",
+      "sha256": "c499fa9de1939361bea906423edbd4933de3515a1150815d065ee1a1bf2d8a7f",
+      "bytes": 55704
+    },
+    {
+      "name": "03-create-form",
+      "url": "https://kksdooly9-cell.github.io/first2-webpage/#/items/new",
+      "time": "2026-12-23T06:09:27.044Z",
+      "file": "logs/first2-crud-2026-12-23-03-create-form.jpg",
+      "sha256": "b092439455b858f168caf9f60b8ab037b2f7d2cf4961ff86144fe39efe2c3b35",
+      "bytes": 63254
+    },
+    {
+      "name": "04-create-success",
+      "url": "https://kksdooly9-cell.github.io/first2-webpage/#/items/d7c75c9b-de81-40ac-aaa4-5adc88f0283a",
+      "time": "2026-12-23T06:09:37.110Z",
+      "file": "logs/first2-crud-2026-12-23-04-create-success.jpg",
+      "sha256": "ac5712e75b834304cf8f5fa53043109c1295cab0c9776c0943807ad9e0fb3071",
+      "bytes": 46429
+    },
+    {
+      "name": "05-read-list-confirmed",
+      "url": "https://kksdooly9-cell.github.io/first2-webpage/#/items",
+      "time": "2026-12-23T06:10:00.591Z",
+      "file": "logs/first2-crud-2026-12-23-05-read-list-confirmed.jpg",
+      "sha256": "f07dff70ea116cd57695184edcc152089eed65afdb33b6558127350ddded9bb6",
+      "bytes": 51671
+    },
+    {
+      "name": "06-update-form",
+      "url": "https://kksdooly9-cell.github.io/first2-webpage/#/items/d7c75c9b-de81-40ac-aaa4-5adc88f0283a/edit",
+      "time": "2026-12-23T06:10:26.560Z",
+      "file": "logs/first2-crud-2026-12-23-06-update-form.jpg",
+      "sha256": "94002c99a998d23a903bd8dcc60f4a97978a961ade6ea4c7b3c9c22068dbd20f",
+      "bytes": 64094
+    },
+    {
+      "name": "07-update-success",
+      "url": "https://kksdooly9-cell.github.io/first2-webpage/#/items/d7c75c9b-de81-40ac-aaa4-5adc88f0283a",
+      "time": "2026-12-23T06:10:38.147Z",
+      "file": "logs/first2-crud-2026-12-23-07-update-success.jpg",
+      "sha256": "6e978c3b25035f55b9801bf214442594451ed28e09a1ab83fd17331b075849c3",
+      "bytes": 51384
+    },
+    {
+      "name": "08-reload-persisted",
+      "url": "https://kksdooly9-cell.github.io/first2-webpage/#/items/d7c75c9b-de81-40ac-aaa4-5adc88f0283a",
+      "time": "2026-12-23T06:10:54.663Z",
+      "file": "logs/first2-crud-2026-12-23-08-reload-persisted.jpg",
+      "sha256": "6e978c3b25035f55b9801bf214442594451ed28e09a1ab83fd17331b075849c3",
+      "bytes": 51384
+    },
+    {
+      "name": "09-delete-confirm",
+      "url": "https://kksdooly9-cell.github.io/first2-webpage/#/items/d7c75c9b-de81-40ac-aaa4-5adc88f0283a",
+      "time": "2026-12-23T06:11:05.683Z",
+      "file": "logs/first2-crud-2026-12-23-09-delete-confirm.jpg",
+      "sha256": "ed261540b621cd52225bfc7bf1bb3f4ef4be6b192b19787c0939820870965658",
+      "bytes": 56107
+    },
+    {
+      "name": "10-delete-list",
+      "url": "https://kksdooly9-cell.github.io/first2-webpage/#/items",
+      "time": "2026-12-23T06:11:14.285Z",
+      "file": "logs/first2-crud-2026-12-23-10-delete-list.jpg",
+      "sha256": "dbcbaf4cd2380b52aced3d38e437358140fc8fd25ede19bec1f048700a2613bf",
+      "bytes": 48809
+    },
+    {
+      "name": "11-delete-reload",
+      "url": "https://kksdooly9-cell.github.io/first2-webpage/#/items",
+      "time": "2026-12-23T06:11:20.633Z",
+      "file": "logs/first2-crud-2026-12-23-11-delete-reload.jpg",
+      "sha256": "dbcbaf4cd2380b52aced3d38e437358140fc8fd25ede19bec1f048700a2613bf",
+      "bytes": 48809
+    }
+  ]
+}
