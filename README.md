@@ -7,10 +7,33 @@
 - 소스 저장소: https://github.com/kksdooly9-cell/first2-webpage
 - 실제 배포 URL: https://kksdooly9-cell.github.io/first2-webpage/
 - 로컬 실행 주소: http://localhost:5173/
-- **완료 상태 (2026-12-21):** 소스 구현 및 Supabase 실제 연동, 로컬 CRUD, GitHub Pages 배포 완료. 공개 URL에 직접 접속하여 게스트 로그인, 등록·목록/상세 조회·수정·삭제, 수정 후 새로고침을 재검증하고 실제 실행 증빙 5장을 추가했다. 모의 테스트와 실제 배포 환경 테스트를 구분한다.
-- **평가 항목 #5 실행 증빙:** [실제 배포 CRUD 검증 로그 및 캡처](logs/deployed-crud-2026-12-21.md) · [전체 테스트 결과](logs/test-results.md)
+- **완료 상태 (2026-12-23):** 기존 React/Supabase 기능 및 GitHub Pages 배포 유지. 실제 공개 URL에서 CRUD 재검증 완료(등록 전 0건 → 등록·조회 1건 → 수정 완료 → 삭제 및 새로고침 후 0건).
+- **평가 항목 #5 재제출 증빙:** [2026-12-23 실제 실행 로그 및 캡처 12장](logs/deployed-crud-2026-12-23.md) · [캡처 URL/시간/해시 메타데이터](logs/first2-crud-2026-12-23-capture-metadata.json) · [전체 테스트 결과](logs/test-results.md)
+- [2026-12-21 기존 실행 증빙 5장](logs/deployed-crud-2026-12-21.md)도 보존한다.
 
-## 평가 결과 보완 (2026-12-21)
+## 평가 항목 #5 — 실제 공개 사이트 CRUD 실행 증거 (재평가용)
+
+**검증 결과: CRUD 4/4 성공 (2026-12-23 15:08~15:11 KST).** 공개 URL에서 실제 브라우저 UI로 수행했으며 모의 API 캡처가 아니다. 검증 당시 [배포 성공 기록](https://github.com/kksdooly9-cell/first2-webpage/actions/runs/50732730103). 기존 기록은 손대지 않고 테스트 기록 1건만 생성·수정·삭제했다.
+
+| 구분 | 실행 결과 | 실제 화면 (GitHub 파일) |
+|---|---|---|
+| Create 등록 | 저장 완료, 신규 기록 상세 표시 | [등록 폼](logs/first2-crud-2026-12-23-03-create-form.jpg) · [등록 성공](logs/first2-crud-2026-12-23-04-create-success.jpg) |
+| Read 조회 | 목록 전체 1건, 카드 및 동일 ID 상세 조회 | [목록 조회](logs/first2-crud-2026-12-23-05-read-list-confirmed.jpg) |
+| Update 수정 | 동일 ID에서 제목·내용 변경, 상태 완료; 새로고침 후 유지 | [수정 폼](logs/first2-crud-2026-12-23-06-update-form.jpg) · [수정 완료](logs/first2-crud-2026-12-23-07-update-success.jpg) · [새로고침](logs/first2-crud-2026-12-23-08-reload-persisted.jpg) |
+| Delete 삭제 | 삭제 확인, 성공 알림, 목록 0건; 새로고침 후에도 0건 | [삭제 확인](logs/first2-crud-2026-12-23-09-delete-confirm.jpg) · [삭제 결과](logs/first2-crud-2026-12-23-10-delete-list.jpg) · [새로고침](logs/first2-crud-2026-12-23-11-delete-reload.jpg) |
+
+| Create 등록 완료 | Read 목록 조회 |
+|---|---|
+| ![Create 등록 성공](logs/first2-crud-2026-12-23-04-create-success.jpg) | ![Read 목록 1건](logs/first2-crud-2026-12-23-05-read-list-confirmed.jpg) |
+
+| Update 수정 완료 | Delete 삭제 완료 |
+|---|---|
+| ![Update 완료](logs/first2-crud-2026-12-23-07-update-success.jpg) | ![Delete 목록 0건](logs/first2-crud-2026-12-23-10-delete-list.jpg) |
+
+**[실제 실행 로그 + 전체 캡처 보기](logs/deployed-crud-2026-12-23.md)**. 공개 URL, 촬영 시각, 테스트 기록 ID, 단계별 화면 문구, 수정/삭제 후 새로고침 결과를 기록했다. 재평가 기관의 공식 결과는 별도 확인이 필요하다.
+
+
+## 평가 결과 보완 (2026-12-21 및 2026-12-23)
 
 기존 평가 16개 항목 중 15개는 PASS, #5는 배포 사이트의 CRUD 실행 증빙 부족으로 FAIL이었다. 기능이 작동하지 않았다는 판정은 아니므로 기존 앱의 기능을 유지하고, 공개 배포 사이트에서 CRUD를 직접 재검증한 결과와 코드 위치를 아래에 보완한다. 재평가 기관의 최종 판정은 별도로 확인해야 한다.
 
@@ -18,8 +41,8 @@
 |---|---|
 | #1 라우트 접근 조건 / #2 CRUD 화면별 책임 | [라우트 구성](#라우트-구성-정상-8개--404), CRUD 화면 매핑 |
 | #3, #9 공통 상태 UI / #8 재사용 컴포넌트 | 공통 상태 UI 비교 및 사용 위치, 재사용 컴포넌트 분리 기준 |
-| #4 폼 검증·제출 상태 | 폼 검증과 비동기 제출 순서 |
-| #5 실제 배포 실행 근거 | [실제 배포 CRUD 실행 로그 및 화면 5장](logs/deployed-crud-2026-12-21.md), 8. 결과 예시 |
+| #4 폼 검증·제출 상태 | 폼 검증과 비동기 제출 순서 및 [실제 포커스 이동 화면](logs/deployed-crud-2026-12-23.md#2-실제-실행-로그) |
+| #5 실제 배포 실행 근거 | [12월 23일 실행 로그 및 실제 캡처 12장](logs/deployed-crud-2026-12-23.md), README 상단 직접 첨부, 8. 결과 예시 |
 | #6, #10 커스텀 훅과 재조회 / #12 useEffect | 커스텀 훅과 의존성·재조회 |
 | #7 폴더별 역할 / #11 props·state | 소스 구조, 상태 소유 및 전달 경로 |
 | #13 비동기 흐름 / #14 이벤트와 렌더링 / #15 라우팅 | 조회·제출 상태 전이, 상태→렌더링 사례, 상세 화면 흐름 |
@@ -298,6 +321,20 @@ props는 부모→자식으로 전달되는 읽기 전용 입력이다. state는
 
 검증: [validation.js](src/lib/validation.js#L5-L19)에서 제목/내용 trim 후 공백, 제목 80자 초과, 내용 1000자 초과, 허용되지 않은 분류/상태를 검사한다. [ItemForm.jsx](src/components/ItemForm.jsx#L18-L46)는 error·aria-invalid·aria-describedby 전달 및 첫 오류 초점 이동을 처리하고 [ui.jsx Field](src/components/ui.jsx#L11-L16)가 필드 근처 오류를 렌더링한다. 검증 통과 시에만 정규화한 값을 onSave에 전달한다. 저장 중 입력과 저장 버튼은 비활성화되며 저장 중… 문구가 표시된다.
 
+**평가 항목 #4 추가 설명: 오류 문구 및 포커스 이동**
+
+| 검증 항목 | 개별 오류 문구 |
+|---|---|
+| 빈 제목 | 제목을 입력해 주세요. |
+| 제목 80자 초과 | 제목은 80자 이내로 입력해 주세요. |
+| 빈 학습 내용 | 학습 내용을 입력해 주세요. |
+| 내용 1,000자 초과 | 학습 내용은 1,000자 이내로 입력해 주세요. |
+| 허용되지 않은 분야·상태 | 분류를 선택해 주세요. / 상태를 선택해 주세요. |
+
+`validateItem(values)`의 반환 객체에서 첫 오류 키(`title → content → category → status`의 검증 순서)를 얻어 `document.getElementById(Object.keys(validation)[0])?.focus()`를 수행한다. 이때 DB 저장을 호출하지 않는다. 각 오류는 해당 필드 주변에 표시되며 `aria-invalid` 및 `aria-describedby`로 입력과 오류를 연결한다. onChange에서는 해당 필드 오류와 요청 오류를 지운다. 
+
+**공개 사이트 직접 검증(2026-12-23):** 빈 제목과 내용에서 저장 클릭 → 제목·내용 두 오류 및 포커스 `title` 확인([화면](logs/first2-crud-2026-12-23-01-validation-title.jpg)). 제목을 입력하고 다시 저장 → 제목 오류 해제 및 포커스 `content` 확인([화면](logs/first2-crud-2026-12-23-02-validation-content.jpg)). 내용을 작성 후 정상 등록했다. 길이 제한과 분류/상태 오류는 소스의 검증 규칙을 설명하며 이번 공개 사이트에서 별도로 발생시킨 것은 아니다.
+
 **삭제 (ItemDetail)**
 
 ```text
@@ -363,6 +400,8 @@ React 18.3.1, Vite 7, React Router 6, Supabase JS 2, Node.js 20.19+/22 권장, J
 - [x] 2026-12-21 유효성 자동 테스트 5/5 및 Vite production build 재검증
 - [x] 실제 공개 사이트 재검증 및 등록·조회·수정·삭제 증빙 5장 보관 (2026-12-21)
 - [x] 실제 공개 상세 URL 새로고침 후 수정 내용 유지 확인 (2026-12-21)
+- [x] 2026-12-23 공개 URL CRUD 4/4 재검증 및 실제 캡처 12장·실행 로그·URL/시각 메타데이터 첨부
+- [x] 2026-12-23 필수값 오류 문구 및 제목 → 학습 내용 포커스 이동 직접 검증
 - [ ] 별도 계정 간 RLS 접근 차단 실증, 이메일 가입/로그인, 공개 운영용 CAPTCHA, 실제 배포 환경의 네트워크 실패 상황 추가 검증
 
 ### 최종 실행 결과 (2026-12-19~20, 한국 시간)
@@ -375,7 +414,11 @@ React 18.3.1, Vite 7, React Router 6, Supabase JS 2, Node.js 20.19+/22 권장, J
 | GitHub Pages | Actions 실행 #2 성공(1분 1초), 공개 홈 화면 확인 |
 | 공개 사이트 CRUD | 게스트 로그인 및 등록/수정/삭제 성공(사용자 보고); 완료 기록 1건 표시 화면 확인 |
 
-### 평가 항목 #5: 실제 배포 사이트 실행 증빙 (2026-12-21)
+### 평가 항목 #5: 재제출 자료 (2026-12-23)
+
+[최신 실제 CRUD 검증 로그 및 화면 12장](logs/deployed-crud-2026-12-23.md) · [원본 촬영 시각/URL/SHA-256](logs/first2-crud-2026-12-23-capture-metadata.json). README 상단에 CRUD 4단계 화면을 직접 첨부했다. 수정과 삭제 후 새로고침까지 확인했다.
+
+### 평가 항목 #5: 기존 실제 배포 사이트 실행 증빙 (2026-12-21)
 
 배포 URL: https://kksdooly9-cell.github.io/first2-webpage/
 
